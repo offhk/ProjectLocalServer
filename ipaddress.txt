@@ -1,0 +1,72 @@
+Microsoft Windows [Version 10.0.19045.6216]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\user>ipconfig
+
+Windows IP Configuration
+
+
+Unknown adapter Tailscale:
+
+   Connection-specific DNS Suffix  . : tail6f00dc.ts.net
+   IPv6 Address. . . . . . . . . . . : fd7a:115c:a1e0::4a01:7d79
+   Link-local IPv6 Address . . . . . : fe80::d8ff:5060:f230:9168%7
+   IPv4 Address. . . . . . . . . . . : 100.109.125.114
+   Subnet Mask . . . . . . . . . . . : 255.255.255.255
+   Default Gateway . . . . . . . . . :
+
+Ethernet adapter Ethernet:
+
+   Connection-specific DNS Suffix  . :
+   IPv4 Address. . . . . . . . . . . : 192.168.100.3
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Default Gateway . . . . . . . . . : 192.168.100.1
+
+Ethernet adapter Bluetooth Network Connection:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . :
+
+C:\Users\user>
+
+192.168.100.3
+
+How to Access from Another Computer:
+1. Find Your Computer's IP Address
+On Windows:
+Apply to main.go
+Run
+Look for your local IP address (usually starts with 192.168.x.x or 10.x.x.x)
+
+2. Access from Another Computer
+Once you have your IP address (let's say it's 192.168.1.100), other computers on the same network can access your server at:
+Web Interface: http://192.168.1.100:8080
+Health Check: http://192.168.1.100:8080/health
+Hello API: http://192.168.1.100:8080/api/hello
+Time API: http://192.168.1.100:8080/api/time
+
+3. Firewall Considerations
+Windows Firewall:
+When you first run the server, Windows may ask if you want to allow the connection
+Click "Allow access" for both private and public networks
+If you need to manually allow the port:
+Open Windows Defender Firewall
+Click "Allow an app or feature through Windows Defender Firewall"
+Click "Change settings" → "Allow another app"
+Browse to your Go executable or add port 8080
+
+4. Test the Connection
+Start your server:
+Apply to main.go
+From another computer on the same network:
+Open a web browser
+Navigate to http://[YOUR_IP]:8080
+You should see the Go server homepage
+
+5. Troubleshooting
+If other computers can't connect:
+Check Windows Firewall - Make sure port 8080 is allowed
+Verify IP Address - Make sure you're using the correct local IP
+Test with curl from another computer:
+Apply to main.go
+Your server is already network-ready! Just find your IP address and other computers on the same network can access it using http://[YOUR_IP]:8080.
